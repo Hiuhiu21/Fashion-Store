@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài khoản — Group-7 Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand">
+        <img src="/img/logo.jpg" alt="Logo cửa hàng Group-7">
+        <span>GROUP-7 STORE</span>
+      </a>
+
+      <nav class="navbar" aria-label="Điều hướng chính">
+        <a href="/index.html">Cửa hàng</a>
+        <a href="/index.html?bestSeller=true#products">Best Seller</a>
+        <a href="/index.html#products">Sản phẩm</a>
+        <a href="/orders/orders.html">Đơn hàng</a>
+        <a href="/index.html#contact">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="search-btn" aria-label="Mở thanh tìm kiếm" aria-expanded="false">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+        <a href="/web/web.html" class="icon-btn" aria-label="Xem giỏ hàng">
+          <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+          <span class="cart-badge" id="cart-count" data-count="0">0</span>
+        </a>
+        <a href="/account/code.html" class="icon-btn" aria-label="Tài khoản" aria-current="page">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <span class="nav-user-name" id="account-nav-label"></span>
+        </a>
+        <button type="button" class="icon-btn" id="menu-btn" aria-label="Mở menu điều hướng" aria-expanded="false">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <form id="header-search-form" role="search">
+        <label for="header-search-input" class="sr-only">Tìm kiếm sản phẩm</label>
+        <input type="search" id="header-search-input" placeholder="Tìm áo polo, áo thun, quần jeans...">
+        <button type="submit" class="btn btn-primary">Tìm</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title"><i class="fas fa-user-circle" aria-hidden="true"></i> Tài khoản thành viên</h1>
+          <p class="page-subtitle">Đăng nhập để tự động điền thông tin khi thanh toán và theo dõi đơn hàng của bạn</p>
+        </div>
+      </div>
+
+      <div id="account-root" class="auth-wrapper"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        &copy; 2024 <span>Group-7</span> | All rights reserved
+      </div>
+    </div>
+  </footer>
+
+  <script src="/web/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const { apiRequest, escapeHtml, getCurrentUser, showToast } = window.ShopApp;
+      const root = document.getElementById('account-root');
+
+      function renderProfile(user) {
+        const navLabel = document.getElementById('account-nav-label');
+        if (navLabel) navLabel.textContent = user.fullName.trim().split(/\s+/).slice(-1)[0];
+
+        root.innerHTML = `
+          <section class="panel" aria-label="Thông tin tài khoản">
+            <h2 style="font-size:1.25rem;color:var(--color-navy);margin-bottom:14px;">Xin chào, ${escapeHtml(user.fullName)}</h2>
+            <div class="summary-row">
+              <span>Email</span>
+              <strong>${escapeHtml(user.email)}</strong>
+            </div>
+            <div class="summary-row">
+              <span>Số điện thoại</span>
+              <strong>${escapeHtml(user.phone || 'Chưa cập nhật')}</strong>
+            </div>
+            <div class="summary-row">
+              <span>Địa chỉ mặc định</span>
+              <strong>${escapeHtml(user.address || 'Chưa cập nhật')}</strong>
+            </div>
+            <div class="summary-actions" style="margin-top:20px;">
+              <a href="/orders/orders.html" class="btn btn-primary">Xem đơn hàng của tôi</a>
+              <a href="/index.html#products" class="btn btn-outline">Tiếp tục mua sắm</a>
+              <button type="button" class="btn btn-danger-outline" id="logout-btn" style="padding:10px 18px;">Đăng xuất</button>
+            </div>
+          </section>`;
+
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+          await apiRequest('/api/auth/logout', { method: 'POST' });
+          if (navLabel) navLabel.textContent = '';
+          showToast('Đã đăng xuất');
+          renderAuthTabs('login');
+        });
+      }
+
+      function renderAuthTabs(initialTab = 'login') {
+        root.innerHTML = `
+          <section class="panel">
+            <div class="tab-bar" role="tablist" aria-label="Chuyển đổi đăng nhập và đăng ký">
+              <button type="button" class="tab-btn ${initialTab === 'login' ? 'active' : ''}" role="tab" id="tab-login" aria-selected="${initialTab === 'login'}">Đăng nhập</button>
+              <button type="button" class="tab-btn ${initialTab === 'register' ? 'active' : ''}" role="tab" id="tab-register" aria-selected="${initialTab === 'register'}">Đăng ký</button>
+            </div>
+            <div id="auth-alert"></div>
+            <div id="auth-form-slot"></div>
+          </section>`;
+
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+        const alertSlot = document.getElementById('auth-alert');
+        const formSlot = document.getElementById('auth-form-slot');
+
+        function setTab(mode) {
+          alertSlot.innerHTML = '';
+          tabLogin.classList.toggle('active', mode === 'login');
+          tabLogin.setAttribute('aria-selected', String(mode === 'login'));
+          tabRegister.classList.toggle('active', mode === 'register');
+          tabRegister.setAttribute('aria-selected', String(mode === 'register'));
+
+          if (mode === 'login') {
+            formSlot.innerHTML = `
+              <form id="login-form" novalidate>
+                <div class="form-group">
+                  <label for="login-email">Email</label>
+                  <input class="form-control" type="email" id="login-email" name="email" required placeholder="ban@example.com">
+                </div>
+                <div class="form-group">
+                  <label for="login-password">Mật khẩu</label>
+                  <input class="form-control" type="password" id="login-password" name="password" required placeholder="Nhập mật khẩu">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Đăng nhập</button>
+              </form>`;
+
+            document.getElementById('login-form').addEventListener('submit', async (e) => {
+              e.preventDefault();
+              alertSlot.innerHTML = '';
+              const form = e.target;
+              try {
+                const data = await apiRequest('/api/auth/login', {
+                  method: 'POST',
+                  body: JSON.stringify({
+                    email: form.email.value.trim(),
+                    password: form.password.value,
+                  }),
+                });
+                showToast('Đăng nhập thành công!');
+                renderProfile(data.user);
+              } catch (err) {
+                alertSlot.innerHTML = `<div class="alert alert-error">${escapeHtml(err.message)}</div>`;
+              }
+            });
+          } else {
+            formSlot.innerHTML = `
+              <form id="register-form" novalidate>
+                <div class="form-group">
+                  <label for="reg-name">Họ và tên</label>
+                  <input class="form-control" type="text" id="reg-name" name="fullName" required placeholder="Nguyễn Văn A">
+                </div>
+                <div class="form-group">
+                  <label for="reg-email">Email</label>
+                  <input class="form-control" type="email" id="reg-email" name="email" required placeholder="ban@example.com">
+                </div>
+                <div class="form-group">
+                  <label for="reg-password">Mật khẩu (tối thiểu 6 ký tự)</label>
+                  <input class="form-control" type="password" id="reg-password" name="password" required minlength="6" placeholder="••••••">
+                </div>
+                <div class="form-group">
+                  <label for="reg-phone">Số điện thoại (tùy chọn)</label>
+                  <input class="form-control" type="tel" id="reg-phone" name="phone" placeholder="0901234567">
+                </div>
+                <div class="form-group">
+                  <label for="reg-address">Địa chỉ mặc định (tùy chọn)</label>
+                  <input class="form-control" type="text" id="reg-address" name="address" placeholder="Số 12, Đường Xuân Thủy">
+                </div>
+                <button type="submit" class="btn btn-accent" style="width:100%;">Tạo tài khoản</button>
+              </form>`;
+
+            document.getElementById('register-form').addEventListener('submit', async (e) => {
+              e.preventDefault();
+              alertSlot.innerHTML = '';
+              const form = e.target;
+              try {
+                const data = await apiRequest('/api/auth/register', {
+                  method: 'POST',
+                  body: JSON.stringify({
+                    fullName: form.fullName.value.trim(),
+                    email: form.email.value.trim(),
+                    password: form.password.value,
+                    phone: form.phone.value.trim(),
+                    address: form.address.value.trim(),
+                  }),
+                });
+                showToast('Đăng ký tài khoản thành công!');
+                renderProfile(data.user);
+              } catch (err) {
+                const detail = err.fields ? Object.values(err.fields).join(' ') : '';
+                alertSlot.innerHTML = `<div class="alert alert-error">${escapeHtml(detail || err.message)}</div>`;
+              }
+            });
+          }
+        }
+
+        tabLogin.addEventListener('click', () => setTab('login'));
+        tabRegister.addEventListener('click', () => setTab('register'));
+        setTab(initialTab);
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const user = await getCurrentUser(true);
+        if (user) renderProfile(user);
+        else renderAuthTabs('login');
+      });
+    })();
+  </script>
+</body>
+</html>

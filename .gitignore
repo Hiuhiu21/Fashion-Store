@@ -1,0 +1,13 @@
+# Dependencies & environment
+node_modules/
+.env
+.env.*
+
+# Temporary atomic-write files
+data/*.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

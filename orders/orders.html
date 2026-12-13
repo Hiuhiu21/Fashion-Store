@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch sử đơn hàng — Group-7 Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand">
+        <img src="/img/logo.jpg" alt="Logo cửa hàng Group-7">
+        <span>GROUP-7 STORE</span>
+      </a>
+
+      <nav class="navbar" aria-label="Điều hướng chính">
+        <a href="/index.html">Cửa hàng</a>
+        <a href="/index.html?bestSeller=true#products">Best Seller</a>
+        <a href="/index.html#products">Sản phẩm</a>
+        <a href="/orders/orders.html" class="active">Đơn hàng</a>
+        <a href="/index.html#contact">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="search-btn" aria-label="Mở thanh tìm kiếm" aria-expanded="false">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+        <a href="/web/web.html" class="icon-btn" aria-label="Xem giỏ hàng">
+          <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+          <span class="cart-badge" id="cart-count" data-count="0">0</span>
+        </a>
+        <a href="/account/code.html" class="icon-btn" aria-label="Tài khoản">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <span class="nav-user-name" id="account-nav-label"></span>
+        </a>
+        <button type="button" class="icon-btn" id="menu-btn" aria-label="Mở menu điều hướng" aria-expanded="false">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <form id="header-search-form" role="search">
+        <label for="header-search-input" class="sr-only">Tìm kiếm sản phẩm</label>
+        <input type="search" id="header-search-input" placeholder="Tìm áo polo, áo thun, quần jeans...">
+        <button type="submit" class="btn btn-primary">Tìm</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title"><i class="fas fa-receipt" aria-hidden="true"></i> Lịch sử đơn hàng</h1>
+          <p class="page-subtitle" id="orders-subtitle">Danh sách đơn hàng đã lưu trên máy chủ</p>
+        </div>
+        <div class="filter-group" id="orders-filter" hidden>
+          <button type="button" class="filter-btn active" data-scope="all">Tất cả đơn demo</button>
+          <button type="button" class="filter-btn" data-scope="mine">Đơn của tôi</button>
+        </div>
+      </div>
+
+      <div id="orders-list" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        &copy; 2024 <span>Group-7</span> | All rights reserved
+      </div>
+    </div>
+  </footer>
+
+  <script src="/web/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const { apiRequest, formatVND, escapeHtml, getCurrentUser } = window.ShopApp;
+      const listEl = document.getElementById('orders-list');
+      const subtitleEl = document.getElementById('orders-subtitle');
+      const filterEl = document.getElementById('orders-filter');
+      let scope = 'all';
+
+      function formatDate(iso) {
+        try {
+          return new Date(iso).toLocaleString('vi-VN');
+        } catch {
+          return iso;
+        }
+      }
+
+      async function loadOrders() {
+        listEl.innerHTML = '<div class="panel" style="text-align:center;">Đang tải danh sách đơn hàng...</div>';
+        try {
+          const url = scope === 'mine' ? '/api/orders?mine=true' : '/api/orders';
+          const data = await apiRequest(url);
+          const orders = data.orders || [];
+          subtitleEl.textContent = `Tổng cộng ${orders.length} đơn hàng`;
+
+          if (orders.length === 0) {
+            listEl.innerHTML = `
+              <section class="panel empty-state">
+                <i class="fas fa-box-open" aria-hidden="true"></i>
+                <h2>Chưa có đơn hàng nào</h2>
+                <p>Hãy thêm sản phẩm vào giỏ và hoàn tất thanh toán để xem đơn hàng xuất hiện tại đây.</p>
+                <a href="/index.html#products" class="btn btn-primary">Đi mua sắm</a>
+              </section>`;
+            return;
+          }
+
+          listEl.innerHTML = orders
+            .map(
+              (o) => `
+              <article class="order-card">
+                <div class="order-head">
+                  <div>
+                    <strong style="color:var(--color-navy);font-size:1.05rem;">${escapeHtml(o.id)}</strong>
+                    <div style="font-size:0.84rem;color:var(--color-muted);">${escapeHtml(formatDate(o.createdAt))}</div>
+                  </div>
+                  <span class="status-pill"><i class="fas fa-check" aria-hidden="true"></i> ${escapeHtml(o.status)}</span>
+                </div>
+
+                <div class="order-items-mini">
+                  ${o.items
+                    .map(
+                      (item) => `
+                      <div class="order-item-row">
+                        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">
+                        <div style="flex:1;">
+                          <strong>${escapeHtml(item.name)}</strong>
+                          <div style="font-size:0.84rem;color:var(--color-muted);">SL: ${item.quantity} × ${formatVND(item.unitPrice)}</div>
+                        </div>
+                        <strong>${formatVND(item.lineTotal)}</strong>
+                      </div>`
+                    )
+                    .join('')}
+                </div>
+
+                <div class="order-foot">
+                  <div>
+                    <strong>Người nhận:</strong> ${escapeHtml(o.customer.fullName)} (${escapeHtml(o.customer.phone)})<br>
+                    <strong>Địa chỉ:</strong> ${escapeHtml(o.customer.address)}, ${escapeHtml(o.customer.region)} • ${escapeHtml(o.paymentLabel)}
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:0.82rem;">Tổng tiền</div>
+                    <strong style="font-size:1.15rem;color:var(--color-crimson);">${formatVND(o.total)}</strong>
+                  </div>
+                </div>
+              </article>`
+            )
+            .join('');
+        } catch (err) {
+          listEl.innerHTML = `<div class="alert alert-error">${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const user = await getCurrentUser();
+        if (user) {
+          filterEl.hidden = false;
+          filterEl.querySelectorAll('.filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              scope = btn.dataset.scope;
+              filterEl.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+              loadOrders();
+            });
+          });
+        }
+        loadOrders();
+      });
+    })();
+  </script>
+</body>
+</html>

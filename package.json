@@ -1,0 +1,14 @@
+{
+  "name": "group-7-fashion-store",
+  "version": "1.0.0",
+  "description": "Website bán quần áo tĩnh kết hợp Micro-Backend Node.js thuần (0 thư viện ngoài) - Group-7",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/server.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

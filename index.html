@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cửa hàng thời trang — Group-7</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand">
+        <img src="/img/logo.jpg" alt="Logo cửa hàng Group-7">
+        <span>GROUP-7 STORE</span>
+      </a>
+
+      <nav class="navbar" aria-label="Điều hướng chính">
+        <a href="/index.html" class="active">Cửa hàng</a>
+        <a href="/index.html?bestSeller=true#products">Best Seller</a>
+        <a href="/index.html#products">Sản phẩm</a>
+        <a href="/orders/orders.html">Đơn hàng</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="search-btn" aria-label="Mở thanh tìm kiếm" aria-expanded="false">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+        <a href="/web/web.html" class="icon-btn" aria-label="Xem giỏ hàng">
+          <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+          <span class="cart-badge" id="cart-count" data-count="0">0</span>
+        </a>
+        <a href="/account/code.html" class="icon-btn" aria-label="Tài khoản">
+          <i class="fas fa-user" aria-hidden="true"></i>
+          <span class="nav-user-name" id="account-nav-label"></span>
+        </a>
+        <button type="button" class="icon-btn" id="menu-btn" aria-label="Mở menu điều hướng" aria-expanded="false">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <form id="header-search-form" role="search">
+        <label for="header-search-input" class="sr-only">Tìm kiếm sản phẩm</label>
+        <input type="search" id="header-search-input" placeholder="Tìm áo polo, áo thun, quần jeans...">
+        <button type="submit" class="btn btn-primary">Tìm</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <section class="hero" aria-label="Giới thiệu bộ sưu tập">
+        <div>
+          <span class="hero-eyebrow">Bộ Sưu Tập 2024 • Group-7</span>
+          <h1>Phong cách tối giản, chuẩn phom mỗi ngày</h1>
+          <p>Khám phá các thiết kế áo polo, áo thun, cardigan và quần denim lấy cảm hứng từ phong cách cổ điển Mỹ — xem sản phẩm, thêm vào giỏ và đặt hàng trực tiếp trên hệ thống demo.</p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-accent">Mua sắm ngay</a>
+            <a href="/web/web.html" class="btn btn-outline">Xem giỏ hàng</a>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="Thông số cửa hàng">
+          <div class="hero-stat">
+            <strong>12</strong>
+            <span>Mẫu thiết kế sẵn có</span>
+          </div>
+          <div class="hero-stat">
+            <strong>COD / Online</strong>
+            <span>Đặt hàng &amp; lưu lịch sử</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Group-7</strong>
+            <span>Thiết kế &amp; phát triển</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="products" aria-labelledby="catalog-heading">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title" id="catalog-heading">Danh mục sản phẩm</h2>
+            <p class="page-subtitle" id="catalog-count">Đang tải sản phẩm từ máy chủ...</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group" role="group" aria-label="Lọc danh mục sản phẩm">
+            <button type="button" class="filter-btn active" data-filter="all">Tất cả</button>
+            <button type="button" class="filter-btn" data-filter="best">Best Seller</button>
+            <button type="button" class="filter-btn" data-filter="Áo">Áo</button>
+            <button type="button" class="filter-btn" data-filter="Quần">Quần</button>
+            <button type="button" class="filter-btn" data-filter="Áo khoác">Áo khoác</button>
+            <button type="button" class="filter-btn" data-filter="Phụ kiện">Phụ kiện</button>
+          </div>
+
+          <form class="inline-search" id="catalog-search-form" role="search">
+            <label for="catalog-search-input" class="sr-only">Tìm theo tên hoặc màu sắc</label>
+            <input type="search" id="catalog-search-input" placeholder="Tìm theo tên, màu sắc...">
+            <button type="submit" class="btn btn-primary">Lọc</button>
+          </form>
+        </div>
+
+        <div id="product-grid" class="product-grid" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div id="about">
+          <h3>Về Group-7 Store</h3>
+          <p>Dự án thiết kế website thời trang kết hợp Micro-Backend Node.js lưu trữ dữ liệu JSON phục vụ trình bày luồng mua sắm đầy đủ từ chọn sản phẩm đến theo dõi đơn hàng.</p>
+        </div>
+        <div>
+          <h3>Liên kết nhanh</h3>
+          <ul class="footer-links">
+            <li><a href="/index.html">Cửa hàng</a></li>
+            <li><a href="/web/web.html">Giỏ hàng</a></li>
+            <li><a href="/checkout/checkout.html">Thanh toán</a></li>
+            <li><a href="/orders/orders.html">Lịch sử đơn hàng</a></li>
+            <li><a href="/account/code.html">Tài khoản</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Liên hệ demo</h3>
+          <ul class="footer-links">
+            <li>Email: contact@group7-store.local</li>
+            <li>Hotline: 0900 123 456 (8:00 – 21:00)</li>
+            <li>Địa chỉ: Khu đô thị Đại học, Hà Nội</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2024 <span>Group-7</span> | All rights reserved
+      </div>
+    </div>
+  </footer>
+
+  <script src="/web/app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const { apiRequest, formatVND, escapeHtml, addToCart, showToast } = window.ShopApp;
+
+      const grid = document.getElementById('product-grid');
+      const countEl = document.getElementById('catalog-count');
+      const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+      const searchForm = document.getElementById('catalog-search-form');
+      const searchInput = document.getElementById('catalog-search-input');
+
+      const params = new URLSearchParams(window.location.search);
+      const state = {
+        filter: params.get('bestSeller') === 'true' ? 'best' : 'all',
+        q: params.get('q') || '',
+      };
+
+      if (state.q) searchInput.value = state.q;
+      updateActiveFilterButton();
+
+      function updateActiveFilterButton() {
+        filterButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.filter === state.filter);
+        });
+      }
+
+      async function loadProducts() {
+        grid.innerHTML = '<div class="panel" style="grid-column:1/-1;text-align:center;">Đang tải danh sách sản phẩm...</div>';
+        const qs = new URLSearchParams();
+        if (state.q.trim()) qs.set('q', state.q.trim());
+        if (state.filter === 'best') qs.set('bestSeller', 'true');
+        else if (state.filter !== 'all') qs.set('category', state.filter);
+
+        try {
+          const data = await apiRequest(`/api/products?${qs.toString()}`);
+          renderProducts(data.products || []);
+        } catch (err) {
+          countEl.textContent = 'Không thể tải danh sách sản phẩm.';
+          grid.innerHTML = `
+            <div class="panel empty-state" style="grid-column:1/-1;">
+              <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+              <h2>Lỗi kết nối máy chủ</h2>
+              <p>${escapeHtml(err.message)}</p>
+              <button type="button" class="btn btn-primary" id="retry-btn">Thử lại</button>
+            </div>`;
+          document.getElementById('retry-btn').addEventListener('click', loadProducts);
+        }
+      }
+
+      function renderProducts(products) {
+        countEl.textContent = `Hiển thị ${products.length} sản phẩm`;
+        if (products.length === 0) {
+          grid.innerHTML = `
+            <div class="panel empty-state" style="grid-column:1/-1;">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <h2>Không tìm thấy sản phẩm phù hợp</h2>
+              <p>Hãy thử từ khóa khác hoặc xem toàn bộ bộ sưu tập.</p>
+              <button type="button" class="btn btn-outline" id="reset-filter-btn">Xem tất cả sản phẩm</button>
+            </div>`;
+          document.getElementById('reset-filter-btn').addEventListener('click', () => {
+            state.filter = 'all';
+            state.q = '';
+            searchInput.value = '';
+            updateActiveFilterButton();
+            loadProducts();
+          });
+          return;
+        }
+
+        grid.innerHTML = products
+          .map(
+            (p) => `
+            <article class="product-card">
+              <div class="product-media">
+                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy">
+                ${p.bestSeller ? '<span class="badge-best">Best Seller</span>' : ''}
+              </div>
+              <div class="product-body">
+                <span class="product-cat">${escapeHtml(p.category)} • ${escapeHtml(p.color)}</span>
+                <h3 class="product-title">${escapeHtml(p.name)}</h3>
+                <p class="product-meta">Chất liệu: ${escapeHtml(p.material)}</p>
+                <div class="product-footer">
+                  <span class="product-price">${formatVND(p.price)}</span>
+                  <button type="button" class="btn btn-primary add-cart-btn" data-id="${escapeHtml(p.id)}">
+                    <i class="fas fa-cart-plus" aria-hidden="true"></i> Thêm vào giỏ
+                  </button>
+                </div>
+              </div>
+            </article>`
+          )
+          .join('');
+
+        const productMap = new Map(products.map((p) => [p.id, p]));
+        grid.querySelectorAll('.add-cart-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const product = productMap.get(btn.dataset.id);
+            if (!product) return;
+            addToCart(product, 1);
+            showToast(`Đã thêm "${product.name}" vào giỏ hàng`);
+          });
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          updateActiveFilterButton();
+          loadProducts();
+        });
+      });
+
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.q = searchInput.value;
+        loadProducts();
+      });
+
+      loadProducts();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "p1",
+    "name": "Áo Polo Nam Tay Ngắn IM 1985 Regular Polo",
+    "category": "Áo",
+    "bestSeller": true,
+    "price": 1950000,
+    "color": "ROMANTIC PINK",
+    "material": "96% Cotton, 4% Elastane",
+    "care": "Xem HDSD trên tag vải bên trong sản phẩm",
+    "image": "/img/img1.jpg"
+  },
+  {
+    "id": "p2",
+    "name": "Áo Thun Nam Tay Ngắn TJM OVZ Badge TJ Tee",
+    "category": "Áo",
+    "bestSeller": true,
+    "price": 2050000,
+    "color": "DARK NIGHT NAVY",
+    "material": "100% Cotton",
+    "care": "Xem HDSD trên tag vải bên trong sản phẩm",
+    "image": "/img/img2.jpg"
+  },
+  {
+    "id": "p3",
+    "name": "Áo Len Nữ Tay Dài TJW XS Badge Cable Cardigan",
+    "category": "Áo",
+    "bestSeller": true,
+    "price": 2999000,
+    "color": "ANCIENT WHITE",
+    "material": "50% Reprocessed Polyester, 22% Polyester, 21% Polyamide, 7% Wool",
+    "care": "Xem HDSD trên tag vải bên trong sản phẩm",
+    "image": "/img/img3.jpg"
+  },
+  {
+    "id": "p4",
+    "name": "Quần Dài Nam TJM Austin Chino Slim Tapered",
+    "category": "Quần",
+    "bestSeller": false,
+    "price": 2690000,
+    "color": "TWILIGHT NAVY",
+    "material": "97% Cotton, 3% Elastane",
+    "care": "Tránh ngâm nước quá lâu, tránh chất tẩy rửa, không giặt máy",
+    "image": "/img/img4.jpg"
+  },
+  {
+    "id": "p5",
+    "name": "Áo Thun Nam Tay Ngắn TJM Flag Box Logo Tee",
+    "category": "Áo",
+    "bestSeller": true,
+    "price": 1690000,
+    "color": "CLASSIC WHITE",
+    "material": "100% Cotton",
+    "care": "Giặt nước lạnh, lộn trái khi ủi, không dùng thuốc tẩy",
+    "image": "/img/img5.jpg"
+  },
+  {
+    "id": "p6",
+    "name": "Quần Jeans Nữ TJW Mom Jean All-Over Flag",
+    "category": "Quần",
+    "bestSeller": false,
+    "price": 3190000,
+    "color": "LIGHT BLUE DENIM",
+    "material": "100% Cotton Denim",
+    "care": "Giặt riêng với đồ sáng màu, phơi trong bóng râm",
+    "image": "/img/img6.jpg"
+  },
+  {
+    "id": "p7",
+    "name": "Áo Sơ Mi Nam Tay Dài Oxford Classic Fit",
+    "category": "Áo",
+    "bestSeller": false,
+    "price": 2450000,
+    "color": "SKY BLUE",
+    "material": "100% Organic Cotton Oxford",
+    "care": "Giặt nhẹ ở nhiệt độ dưới 30°C, ủi ở mức trung bình",
+    "image": "/img/img7.jpg"
+  },
+  {
+    "id": "p8",
+    "name": "Áo Khoác Bomber Nam Harrington Navy",
+    "category": "Áo khoác",
+    "bestSeller": true,
+    "price": 4290000,
+    "color": "MIDNIGHT NAVY",
+    "material": "65% Cotton Twill, 35% Recycled Polyester",
+    "care": "Kéo khóa trước khi giặt, không sấy ở nhiệt độ cao",
+    "image": "/img/img8.jpg"
+  },
+  {
+    "id": "p9",
+    "name": "Áo Khoác Denim Nữ Cropped Trucker Jacket",
+    "category": "Áo khoác",
+    "bestSeller": false,
+    "price": 3890000,
+    "color": "MEDIUM WASH INDIGO",
+    "material": "100% Cotton Denim",
+    "care": "Giặt lộn trái với nước lạnh để giữ màu denim",
+    "image": "/img/img9.jpg"
+  },
+  {
+    "id": "p10",
+    "name": "Quần Short Kaki Nam Classic Chino Short",
+    "category": "Quần",
+    "bestSeller": false,
+    "price": 1790000,
+    "color": "SAND BEIGE",
+    "material": "98% Cotton Twill, 2% Elastane",
+    "care": "Giặt máy chế độ nhẹ, phơi khô tự nhiên",
+    "image": "/img/img10.jpg"
+  },
+  {
+    "id": "p11",
+    "name": "Mũ Lưỡi Trai Unisex Classic Flag Cap",
+    "category": "Phụ kiện",
+    "bestSeller": true,
+    "price": 1190000,
+    "color": "CLASSIC NAVY",
+    "material": "100% Cotton Twill",
+    "care": "Giặt tay nhẹ nhàng, không vắt mạnh để giữ phom mũ",
+    "image": "/img/img11.jpg"
+  },
+  {
+    "id": "p12",
+    "name": "Túi Tote Vải Canvas Essential Everyday Tote",
+    "category": "Phụ kiện",
+    "bestSeller": false,
+    "price": 2290000,
+    "color": "ECRU / NAVY",
+    "material": "100% Heavyweight Cotton Canvas",
+    "care": "Lau sạch bằng khăn ẩm, tránh dùng chất tẩy mạnh",
+    "image": "/img/img12.jpg"
+  }
+]
